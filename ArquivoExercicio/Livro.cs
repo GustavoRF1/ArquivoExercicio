@@ -12,12 +12,12 @@ namespace ArquivoExercicio
         public string Autor { get; set; }
         public string Categoria { get; set; }
         public bool Disponivel { get; set; } = true;
-        public Livro(string titulo, string autor, string categoria)
+        public Livro(string titulo, string autor, string categoria, bool disponivel)
         {
             Titulo = titulo;
             Autor = autor;
             Categoria = categoria;
-            Disponivel = true;
+            Disponivel = disponivel;
         }
 
 

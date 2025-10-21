@@ -1,5 +1,7 @@
 ﻿using ArquivoExercicio;
 
+List<Livro> livro = new List<Livro>();
+
 string filePath = "C:\\Arquivos\\livros.txt";
 string DirectoryPath = "C:\\Arquivos\\";
 
@@ -17,13 +19,43 @@ catch(Exception e)
 
 var fullPath = Path.Combine(DirectoryPath, filePath);
 
-List<Livro> livro = new List<Livro>();
+StreamReader reader = new StreamReader(fullPath);
+
+using (reader)
+{
+    string linha;
+
+    while((linha = reader.ReadLine()) != null)
+    {
+        var dados = linha.Split(',');
+        string titulo = dados[0];
+        string autor = dados[1];
+        string categoria = dados[2];
+        string disponivel = dados[3];
+        if (disponivel == "true")
+        {
+            bool disponibilidade = true;
+            Livro l = new Livro(titulo, autor, categoria, disponibilidade);
+            livro.Add(l);
+        }
+        else
+        {
+            bool disponibilidade = false;
+            Livro l = new Livro(titulo, autor, categoria, disponibilidade);
+            livro.Add(l);
+        }
+    }
+}
+
+
+
+
 
 #region Cadastrando livros
-livro.Add(new Livro("O Senhor dos Anéis", "J.R.R. Tolkien", "Fantasia"));
-livro.Add(new Livro("1984", "George Orwell", "Distopia"));
-livro.Add(new Livro("O Pequeno Príncipe", "Antoine de Saint-Exupéry", "Infantil"));
-livro.Add(new Livro("A Guerra dos Tronos", "George R.R. Martin", "Fantasia"));
+//livro.Add(new Livro("O Senhor dos Anéis", "J.R.R. Tolkien", "Fantasia", true));
+//livro.Add(new Livro("1984", "George Orwell", "Distopia", true));
+//livro.Add(new Livro("O Pequeno Príncipe", "Antoine de Saint-Exupéry", "Infantil", true));
+//livro.Add(new Livro("A Guerra dos Tronos", "George R.R. Martin", "Fantasia", true));
 
 #endregion
 
@@ -47,7 +79,7 @@ do
             string autor = Console.ReadLine()!;
             Console.WriteLine("Digite a categoria do livro:");
             string categoria = Console.ReadLine()!;
-            livro.Add(new Livro(titulo, autor, categoria));
+            livro.Add(new Livro(titulo, autor, categoria, true));
             Console.WriteLine("Livro adicionado com sucesso!");
             break;
         case 2:
@@ -105,11 +137,11 @@ foreach (var l in livro)
 {
     if (l.Disponivel)
     {
-        writer.WriteLine($"Título: {l.Titulo}\nAutor: {l.Autor}\nCategoria: {l.Categoria}\nDisponibilidade: Livro Disponível\n");
+        writer.WriteLine($"{l.Titulo},{l.Autor},{l.Categoria},true");
     }
     else
     {
-        writer.WriteLine($"Título: {l.Titulo}\nAutor: {l.Autor}\nCategoria: {l.Categoria}\nDisponibilidade: Livro Indisponível\n");
+        writer.WriteLine($"{l.Titulo},{l.Autor},{l.Categoria},false");
     }
 }
 
